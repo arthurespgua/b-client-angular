@@ -1,0 +1,50 @@
+# Dependencies
+node_modules
+npm-debug.log
+pnpm-debug.log
+yarn-error.log
+
+# Build outputs
+dist
+.angular
+.nx
+
+# Testing
+coverage
+*.spec.ts
+*.test.ts
+e2e
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*.swn
+.DS_Store
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Environment files (these should be set via docker-compose or runtime)
+.env
+.env.local
+.env.*.local
+
+# Documentation
+README.md
+SKILL.md
+*.md
+
+# Docker files
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Misc
+.editorconfig
+.prettierrc
+.prettierignore
+.eslintrc

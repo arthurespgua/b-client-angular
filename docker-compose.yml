@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # Frontend Angular application with SSR
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: todo-app-frontend
+    ports:
+      - "4000:4000"
+    environment:
+      # Node environment
+      - NODE_ENV=production
+      # API URL - Change this to point to your backend API
+      - API_URL=${API_URL:-http://localhost:3000/api/v1}
+      # Port for the SSR server
+      - PORT=4000
+      # Authentication configuration
+      - TOKEN_KEY=${TOKEN_KEY:-auth_token}
+      - TOKEN_EXPIRATION=${TOKEN_EXPIRATION:-86400000}
+      # Cookie consent duration in days
+      - COOKIE_CONSENT_DAYS=${COOKIE_CONSENT_DAYS:-365}
+    restart: unless-stopped
+    networks:
+      - todo-network
+    # Uncomment if you need to connect to a local API running on host machine
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:4000', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+networks:
+  todo-network:
+    driver: bridge
+
+# Volumes (if needed in the future)
+volumes:
+  todo-data:
