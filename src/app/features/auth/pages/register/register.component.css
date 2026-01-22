@@ -1,0 +1,153 @@
+.register-container {
+    display         : flex;
+    flex-direction  : column;
+    justify-content : center;
+    align-items     : center;
+    min-height      : 100vh;
+    background      : linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding         : 20px;
+    gap             : 24px;
+}
+
+.app-logo {
+    display        : flex;
+    flex-direction : column;
+    align-items    : center;
+    gap            : 12px;
+    animation      : fadeInDown 0.6s ease-out;
+}
+
+.logo-icon {
+    font-size   : 72px !important;
+    width       : 72px !important;
+    height      : 72px !important;
+    color       : white !important;
+    filter      : drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    animation   : pulse 2s infinite;
+}
+
+.app-name {
+    font-size      : 48px;
+    font-weight    : 300;
+    color          : white;
+    margin         : 0;
+    letter-spacing : 2px;
+    text-shadow    : 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.app-tagline {
+    font-size   : 16px;
+    color       : rgba(255, 255, 255, 0.9);
+    margin      : 0;
+    font-weight : 300;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity   : 0;
+        transform : translateY(-20px);
+    }
+    to {
+        opacity   : 1;
+        transform : translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform : scale(1);
+    }
+    50% {
+        transform : scale(1.05);
+    }
+}
+
+.register-card {
+    width     : 100%;
+    max-width : 450px;
+    padding   : 24px;
+}
+
+mat-card-header {
+    text-align    : center;
+    margin-bottom : 24px;
+}
+
+mat-card-title {
+    font-size       : 28px;
+    font-weight     : 500;
+    margin-bottom   : 8px;
+    display         : flex !important;
+    align-items     : center !important;
+    justify-content : center !important;
+    gap             : 8px !important;
+}
+
+mat-card-title mat-icon {
+    font-size : 28px;
+    width     : 28px;
+    height    : 28px;
+}
+
+mat-card-subtitle {
+    font-size : 14px;
+    color     : rgba(0, 0, 0, 0.6);
+}
+
+mat-form-field {
+    margin-bottom: 16px;
+}
+
+.password-hint {
+    display          : flex;
+    align-items      : center;
+    gap              : 8px;
+    margin           : -8px 0 16px 0;
+    padding          : 12px;
+    background-color : #e3f2fd;
+    border-radius    : 4px;
+    color            : #1976d2;
+    font-size        : 12px;
+}
+
+.password-hint mat-icon {
+    font-size : 18px;
+    width     : 18px;
+    height    : 18px;
+}
+
+.submit-button {
+    margin-top      : 8px;
+    height          : 48px;
+    font-size       : 16px;
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    gap             : 8px;
+}
+
+.card-footer {
+    text-align  : center;
+    margin-top  : 16px;
+    padding-top : 16px;
+    border-top  : 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.card-footer p {
+    margin : 0;
+    color  : rgba(0, 0, 0, 0.6);
+}
+
+.login-link {
+    color           : #667eea;
+    text-decoration : none;
+    font-weight     : 500;
+}
+
+.login-link:hover {
+    text-decoration : underline;
+}
+
+mat-spinner {
+    margin : 0 auto;
+}

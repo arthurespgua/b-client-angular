@@ -1,0 +1,218 @@
+:host {
+    display: block !important;
+}
+
+.user-notice-overlay {
+    position       : fixed !important;
+    bottom         : 20px !important;
+    right          : 20px !important;
+    width          : auto !important;
+    max-width      : 450px !important;
+    z-index        : 99999 !important;
+    pointer-events : auto !important;
+}
+
+.user-notice-card {
+    width         : 100% !important;
+    padding       : 24px !important;
+    box-shadow    : 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+    border-radius : 12px !important;
+    background    : white !important;
+    display       : block !important;
+    animation     : slideInRight 0.4s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.notice-content {
+    display       : flex !important;
+    gap           : 16px;
+    margin-bottom : 24px;
+    align-items   : flex-start;
+}
+
+.notice-icon {
+    flex-shrink : 0;
+    display     : block !important;
+}
+
+.notice-icon mat-icon {
+    font-size : 48px !important;
+    width     : 48px !important;
+    height    : 48px !important;
+    color     : #2196f3 !important;
+    display   : block !important;
+}
+
+.notice-text {
+    flex: 1;
+}
+
+.notice-text h3 {
+    margin      : 0 0 8px 0 !important;
+    font-size   : 20px !important;
+    font-weight : 600 !important;
+    color       : #333 !important;
+    display     : block !important;
+}
+
+.notice-text p {
+    margin      : 0 !important;
+    color       : #666 !important;
+    line-height : 1.6 !important;
+    font-size   : 15px !important;
+    display     : block !important;
+}
+
+.notice-actions {
+    display         : flex !important;
+    gap             : 12px;
+    justify-content : flex-end;
+    flex-wrap       : wrap;
+}
+
+.notice-actions button {
+    display : inline-block !important;
+    cursor  : pointer !important;
+}
+
+.secondary-button {
+    color: #757575 !important;
+}
+
+@media (max-width: 768px) {
+    .user-notice-overlay {
+        bottom    : 10px !important;
+        right     : 10px !important;
+        left      : 10px !important;
+        max-width : none !important;
+    }
+
+    .user-notice-card {
+        padding: 20px !important;
+    }
+
+    .notice-content {
+        flex-direction : column;
+        align-items    : center;
+        text-align     : center;
+        gap            : 12px;
+    }
+
+    .notice-text h3 {
+        font-size: 18px !important;
+    }
+
+    .notice-text p {
+        font-size: 14px !important;
+    }
+
+    .notice-actions {
+        flex-direction : column-reverse;
+        width          : 100%;
+    }
+
+    .notice-actions button {
+        width: 100% !important;
+    }
+}
+
+.cookie-banner-content {
+    display       : flex !important;
+    gap           : 16px;
+    margin-bottom : 24px;
+    align-items   : flex-start;
+}
+
+.cookie-icon {
+    flex-shrink : 0;
+    display     : block !important;
+}
+
+.cookie-icon mat-icon {
+    font-size : 48px !important;
+    width     : 48px !important;
+    height    : 48px !important;
+    color     : #ff9800 !important;
+    display   : block !important;
+}
+
+.cookie-text {
+    flex: 1;
+}
+
+.cookie-text h3 {
+    margin      : 0 0 8px 0 !important;
+    font-size   : 20px !important;
+    font-weight : 600 !important;
+    color       : #333 !important;
+    display     : block !important;
+}
+
+.cookie-text p {
+    margin      : 0 !important;
+    color       : #666 !important;
+    line-height : 1.6 !important;
+    font-size   : 15px !important;
+    display     : block !important;
+}
+
+.cookie-actions {
+    display         : flex !important;
+    gap             : 12px;
+    justify-content : flex-end;
+    flex-wrap       : wrap;
+}
+
+.cookie-actions button {
+    display : inline-block !important;
+    cursor  : pointer !important;
+}
+
+.reject-button {
+    color: #757575 !important;
+}
+
+@media (max-width: 768px) {
+    .cookie-banner-overlay {
+        padding: 16px !important;
+    }
+
+    .cookie-banner {
+        padding   : 20px !important;
+        max-width : calc(100% - 32px) !important;
+    }
+
+    .cookie-banner-content {
+        flex-direction : column;
+        align-items    : center;
+        text-align     : center;
+        gap            : 12px;
+    }
+
+    .cookie-text h3 {
+        font-size: 18px !important;
+    }
+
+    .cookie-text p {
+        font-size: 14px !important;
+    }
+
+    .cookie-actions {
+        flex-direction : column-reverse;
+        width          : 100%;
+    }
+
+    .cookie-actions button {
+        width: 100% !important;
+    }
+}

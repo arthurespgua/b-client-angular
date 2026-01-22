@@ -1,0 +1,77 @@
+<h2 mat-dialog-title>{{ dialogTitle }}</h2>
+
+<mat-dialog-content>
+    <form [formGroup]="taskForm">
+        <!-- Name Field -->
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nombre de la tarea</mat-label>
+            <input 
+                matInput 
+                formControlName = "name"
+                placeholder     = "Ej: Completar informe"
+            />
+            @if (taskForm.get('name')?.invalid && taskForm.get('name')?.touched) {
+                <mat-error>{{ getNameErrorMessage() }}</mat-error>
+            }
+        </mat-form-field>
+
+        <!-- Description Field -->
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Descripción</mat-label>
+            <textarea 
+                matInput 
+                formControlName = "description"
+                placeholder     = "Describe los detalles de la tarea..."
+                rows            = "4"
+            ></textarea>
+            @if (taskForm.get('description')?.invalid && taskForm.get('description')?.touched) {
+                <mat-error>{{ getDescriptionErrorMessage() }}</mat-error>
+            }
+        </mat-form-field>
+
+        <!-- Priority Field -->
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Prioridad</mat-label>
+            <mat-select formControlName="priority">
+                @for (priority of priorities; track priority) {
+                    <mat-option [value]="priority">
+                        {{ priority | titlecase }}
+                    </mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+
+        <!-- Status Field (solo en modo edición) -->
+        @if (isEditMode) {
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Estado</mat-label>
+                <mat-select formControlName="status">
+                    <mat-option [value]="false">Pendiente</mat-option>
+                    <mat-option [value]="true">Completada</mat-option>
+                </mat-select>
+            </mat-form-field>
+        }
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button 
+        mat-button 
+        (click) = "onCancel()"
+    >
+        Cancelar
+    </button>
+
+    <button 
+        mat-raised-button 
+        color      = "primary"
+        (click)    = "onSubmit()"
+        [disabled] = "taskForm.invalid || isLoading()"
+    >
+        @if (isLoading()) {
+            <mat-spinner diameter="20"></mat-spinner>
+        } @else {
+            <span>{{ isEditMode ? 'Actualizar' : 'Crear' }}</span>
+        }
+    </button>
+</mat-dialog-actions>

@@ -1,0 +1,158 @@
+<!-- Toolbar/Navbar -->
+<mat-toolbar color="primary" class="app-toolbar">
+    <span class="toolbar-title">
+        <mat-icon>checklist</mat-icon>
+        Mis Tareas
+    </span>
+
+    <span class="spacer"></span>
+
+    @if (currentUser(); as user) {
+        <span class="user-info">
+            <mat-icon>person</mat-icon>
+            {{ user.name }}
+        </span>
+    }
+
+    <button mat-icon-button [matMenuTriggerFor]="userMenu">
+        <mat-icon>more_vert</mat-icon>
+    </button>
+
+    <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Cerrar Sesión</span>
+        </button>
+    </mat-menu>
+</mat-toolbar>
+
+<!-- Main Content -->
+<div class="container">
+    <!-- Header Section -->
+    <div class="header-section">
+        <h1 class="page-title">Lista de Tareas</h1>
+        <button mat-raised-button color="primary" (click)="openCreateDialog()">
+            <mat-icon>add</mat-icon>
+            Nueva Tarea
+        </button>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="filters-section">
+        <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Buscar tareas</mat-label>
+            <input 
+                matInput 
+                [ngModel]       = "searchText()"
+                (ngModelChange) = "searchText.set($event)"
+                placeholder     = "Buscar por nombre o descripción..."
+            />
+            <mat-icon matPrefix>search</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Estado</mat-label>
+            <mat-select 
+                [ngModel]       = "statusFilter()"
+                (ngModelChange) = "statusFilter.set($event)"
+            >
+                <mat-option value = "all">Todas</mat-option>
+                <mat-option value = "pending">Pendientes</mat-option>
+                <mat-option value = "completed">Completadas</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Prioridad</mat-label>
+            <mat-select 
+                [ngModel]       = "priorityFilter()"
+                (ngModelChange) = "priorityFilter.set($event)"
+            >
+                <mat-option value = "all">Todas</mat-option>
+                <mat-option value = "alta">Alta</mat-option>
+                <mat-option value = "media">Media</mat-option>
+                <mat-option value = "baja">Baja</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <button mat-stroked-button (click)="clearFilters()">
+            <mat-icon>clear</mat-icon>
+            Limpiar
+        </button>
+    </div>
+
+    <!-- Loading Spinner -->
+    @if (isLoading()) {
+        <div class="loading-container">
+            <mat-spinner></mat-spinner>
+            <p>Cargando tareas...</p>
+        </div>
+    }
+
+    <!-- Tasks List -->
+    @if (!isLoading()) {
+        @if (filteredTasks().length === 0) {
+            <div class="empty-state">
+                <mat-icon>inbox</mat-icon>
+                <h3>No hay tareas</h3>
+                <p>{{ tasks().length === 0 ? 'Crea tu primera tarea para comenzar' : 'No se encontraron tareas con los filtros aplicados' }}</p>
+                @if (tasks().length === 0) {
+                    <button mat-raised-button color="primary" (click)="openCreateDialog()">
+                        <mat-icon>add</mat-icon>
+                        Crear Primera Tarea
+                    </button>
+                }
+            </div>
+        } @else {
+            <div class="tasks-grid">
+                @for (task of filteredTasks(); track trackByTaskId($index, task)) {
+                    <mat-card class="task-card" [class.completed]="task.status" (click)="openEditDialog(task)">
+                        <mat-card-header>
+                            <mat-card-title class="task-title">
+                                <button 
+                                    mat-icon-button 
+                                    (click) = "toggleTaskStatus(task); $event.stopPropagation()"
+                                    [color] = "task.status ? 'primary' : ''"
+                                >
+                                    <mat-icon>{{ task.status ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+                                </button>
+                                {{ task.name }}
+                            </mat-card-title>
+
+                            <button mat-icon-button [matMenuTriggerFor]="taskMenu" class="task-menu" (click)="$event.stopPropagation()">
+                                <mat-icon>more_vert</mat-icon>
+                            </button>
+
+                            <mat-menu #taskMenu="matMenu">
+                                <button mat-menu-item (click)="openEditDialog(task)">
+                                    <mat-icon>edit</mat-icon>
+                                    <span>Editar</span>
+                                </button>
+                                <button mat-menu-item (click)="deleteTask(task)" class="delete-option">
+                                    <mat-icon>delete</mat-icon>
+                                    <span>Eliminar</span>
+                                </button>
+                            </mat-menu>
+                        </mat-card-header>
+
+                        <mat-card-content>
+                            <p class="task-description">{{ task.description }}</p>
+
+                            <div class="task-meta">
+                                <mat-chip [color]="getPriorityColor(task.priority)" highlighted>
+                                    <mat-icon>{{ getPriorityIcon(task.priority) }}</mat-icon>
+                                    {{ task.priority | titlecase }}
+                                </mat-chip>
+
+                                <span class="task-date">
+                                    <mat-icon>calendar_today</mat-icon>
+                                    {{ task.createdAt | date: 'dd/MM/yyyy' }}
+                                </span>
+                            </div>
+                        </mat-card-content>
+                    </mat-card>
+                }
+            </div>
+        }
+    }
+</div>

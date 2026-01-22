@@ -1,0 +1,35 @@
+@if (showBanner()) {
+    <div class="user-notice-overlay">
+        <mat-card class="user-notice-card">
+            <div class="notice-content">
+                <div class="notice-icon">
+                    <mat-icon>info</mat-icon>
+                </div>
+                <div class="notice-text">
+                    <h3>🔒 Almacenamiento de Sesión</h3>
+                    <p>
+                        Utilizamos almacenamiento local para mantener tu sesión activa y mejorar tu experiencia.
+                        Si no aceptas, usaremos almacenamiento temporal que se borrará al cerrar el navegador.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="notice-actions">
+                <button 
+                    mat-button 
+                    (click)="rejectCookies()"
+                    class="secondary-button"
+                >
+                    Rechazar
+                </button>
+                <button 
+                    mat-raised-button 
+                    color="primary"
+                    (click)="acceptCookies()"
+                >
+                    Aceptar
+                </button>
+            </div>
+        </mat-card>
+    </div>
+}

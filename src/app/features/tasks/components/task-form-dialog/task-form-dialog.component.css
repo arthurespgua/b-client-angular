@@ -1,0 +1,22 @@
+mat-dialog-content {
+    min-width   : 400px;
+    padding     : 20px 24px;
+    padding-top : 24px;
+}
+
+mat-form-field {
+    margin: 8px 0;
+}
+
+mat-dialog-actions {
+    padding: 16px 24px;
+}
+
+mat-dialog-actions button {
+    margin-left: 8px;
+}
+
+mat-spinner {
+    display : inline-block;
+    margin  : 0;
+}
